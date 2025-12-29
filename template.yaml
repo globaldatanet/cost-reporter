@@ -24,15 +24,11 @@ Parameters:
     Description: "The minimal daily cost to trigger a report"
   OnlyNotifyOnIncrease:
     Type: String
-    AllowedValues:
-      - true
-      - false
-    Default: true
+    Default: "True"
     Description: "Whether to only notify if cost increased within the last day"
   TargetChannel:
     Type: String
-    Default: "#ohtru"
-    Description: "The target slack channel"
+    Description: "The target Slack channel ID (e.g., C1234567890)"
 
 
 #-----------------------------------------------------
@@ -44,7 +40,7 @@ Resources:
     Properties:
       CodeUri: cost-reporter/
       Handler: lambda_function.lambda_handler
-      Runtime: python3.8
+      Runtime: python3.12
       Timeout: 30
       Role: !GetAtt LambdaRole.Arn
       Environment:
